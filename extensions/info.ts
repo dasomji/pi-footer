@@ -21,8 +21,10 @@ type AgentRow = {
 };
 
 export function buildAgentPanel(snapshot: AgentSnapshot, maxInner: number): BuiltPanel {
-  const rightText = snapshot.contextWindow > 0 ? `max ${formatCompactTokens(snapshot.contextWindow)}` : undefined;
-  const tokenText = snapshot.tokens === null ? 'unknown tokens' : `~${formatTokenCount(snapshot.tokens)} tokens`;
+  const rightText =
+    snapshot.contextWindow > 0 ? `max ${formatCompactTokens(snapshot.contextWindow)}` : undefined;
+  const tokenText =
+    snapshot.tokens === null ? 'unknown tokens' : `~${formatTokenCount(snapshot.tokens)} tokens`;
 
   const rows: AgentRow[] = [
     {

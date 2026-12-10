@@ -23,7 +23,10 @@ const baseSnapshot = {
 };
 
 const inactiveFooter = footerData([]);
-assert(!hasFastModeStatus(inactiveFooter), 'Fast Mode should be inactive without pi-fast-mode status');
+assert(
+  !hasFastModeStatus(inactiveFooter),
+  'Fast Mode should be inactive without pi-fast-mode status',
+);
 const inactiveSnapshot = withFastModeStatus(baseSnapshot, inactiveFooter);
 assert(
   inactiveSnapshot.modelText === baseSnapshot.modelText,
@@ -35,7 +38,10 @@ assert(
 );
 
 const activeFooter = footerData([[FAST_STATUS_KEY, '● Fast']]);
-assert(hasFastModeStatus(activeFooter), 'Fast Mode should be active when pi-fast-mode status exists');
+assert(
+  hasFastModeStatus(activeFooter),
+  'Fast Mode should be active when pi-fast-mode status exists',
+);
 const activeSnapshot = withFastModeStatus(baseSnapshot, activeFooter);
 assert(
   activeSnapshot.modelText === 'gpt-5.5 • xhigh • Fast',

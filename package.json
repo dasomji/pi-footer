@@ -11,7 +11,10 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "verify:fast-mode": "rm -rf /tmp/pi-footer-fast-mode-verify && tsc --ignoreConfig --target ES2022 --module CommonJS --moduleResolution Node --ignoreDeprecations 6.0 --skipLibCheck --esModuleInterop --outDir /tmp/pi-footer-fast-mode-verify scripts/verify-fast-mode.ts extensions/fast-mode.ts && NODE_PATH=$PWD/node_modules node /tmp/pi-footer-fast-mode-verify/scripts/verify-fast-mode.js"
+    "verify:fast-mode": "node scripts/verify-fast-mode.mjs",
+    "check:fast": "node scripts/check.mjs fast",
+    "check:full": "node scripts/check.mjs full",
+    "hooks:install": "node scripts/install-hooks.mjs"
   },
   "pi": {
     "extensions": [
@@ -31,6 +34,9 @@
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "latest",
     "@earendil-works/pi-tui": "latest",
+    "@typescript-eslint/parser": "8.75.0",
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
     "typescript": "latest"
   },
   "repository": {
@@ -43,5 +49,10 @@
   "homepage": "https://github.com/dasomji/pi-footer#readme",
   "publishConfig": {
     "access": "public"
+  },
+  "kitchen": {
+    "tests": [
+      "verify:fast-mode"
+    ]
   }
 }
