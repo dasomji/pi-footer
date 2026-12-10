@@ -5,9 +5,7 @@ export const FAST_STATUS_KEY = 'pi-fast-mode';
 
 type FastStatusFooterData = Pick<ReadonlyFooterDataProvider, 'getExtensionStatuses'>;
 
-export function hasFastModeStatus(
-  footerData: FastStatusFooterData | null | undefined,
-): boolean {
+export function hasFastModeStatus(footerData: FastStatusFooterData | null | undefined): boolean {
   return footerData?.getExtensionStatuses().has(FAST_STATUS_KEY) ?? false;
 }
 
