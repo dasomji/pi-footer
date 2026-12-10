@@ -19,3 +19,9 @@ Install with `npm run hooks:install` (`scripts/install-hooks.mjs#marker`). `scri
 Load the checkout in a disposable Pi profile. Exercise wide/narrow terminal layout, status updates, non-Git directories and reload/shutdown restoration. Compare with `extensions/index.ts#buildFooterLines`, `extensions/index.ts#readGitInfo` and `extensions/index.ts#stop`.
 
 Limitation: responsive TUI layout, live Git polling and host lifecycle have no automated journey. The Fast suite covers only helper/rendering behavior. This tooling/docs adoption claims no live-host result. Web/device journeys, database migration, app-login seeding and web-service boot are inapplicable to this in-process extension. The retained local assertions require no live model/network request (`scripts/verify-fast-mode.ts#footerData`).
+
+## Contract applicability: S1 and D2
+
+Daniel's decisions 10+11, "Nutzer-Sache, n.a.", apply to this package. Runtime logins, keys, configuration and generated output belong to the user; S1 and D2 are not applicable to that user-owned state (`extensions/index.ts#piFooterExtension`). Isolate manual development runs from real user state.
+
+No Daniel-owned developer/CI secrets are required by the checked-in tooling. Publishing uses npm OIDC trusted publishing (`.github/workflows/publish.yml#publish`, `.github/workflows/publish.yml#permissions`), without a stored npm token. There is therefore no S1 Phase linkage requirement for this migration. This does not claim that users' credentials or existing output were inspected or migrated.

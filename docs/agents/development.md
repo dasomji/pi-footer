@@ -10,4 +10,4 @@ npm run check:fast
 
 In a disposable Pi profile, run `pi -e ./extensions/index.ts` to load the checkout (`extensions/index.ts#piFooterExtension`). No database or account seeding applies to this in-process extension. Keep local evidence under ignored `.kitchen/` (`.gitignore`).
 
-Limitation: Phase linkage is pending bootstrap/app access. No package-owned runtime credentials were found; leave Pi host authentication in the host's storage.
+Runtime logins and configuration belong to the user (Daniel, decisions 10+11: "Nutzer-Sache, n.a."); use a disposable profile for development.
