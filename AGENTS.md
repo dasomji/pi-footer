@@ -2,7 +2,11 @@
 
 Kitchen contract: v5
 
-Read [development](docs/agents/development.md) for checkout setup and [verification](docs/agents/verify.md) for checks and coverage limits. Shared terms are in [GLOSSARY.md](GLOSSARY.md); decisions and boundaries are under docs.
+- Setting up a checkout: [development setup](docs/agents/development.md#development).
+- Choosing or running checks: [verification toolbox](docs/agents/verify.md#verification-toolbox).
+- Testing terminal behavior: [manual host check and coverage limits](docs/agents/verify.md#manual-host-check-and-coverage-limits).
+- Handling runtime configuration: [user-owned state](docs/adr/0002-user-owned-runtime-state.md#0002--user-owned-runtime-state).
+- Looking up shared terms: [glossary](GLOSSARY.md#glossary).
 
 <!-- BEGIN PLANE PROJECT -->
 
